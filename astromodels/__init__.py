@@ -50,6 +50,7 @@ if os.environ.get("ASTROMODELS_DEBUG", None) is None:
         Function3D,
         FunctionMeta,
         GalPropTemplate_3D,
+        GalpropFitsMapCube, 
         Gaussian,
         Gaussian_on_sphere,
         Hermes,

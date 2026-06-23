@@ -75,6 +75,7 @@ from .functions_3D import (
     Continuous_injection_diffusion_ellipse,
     Continuous_injection_diffusion_legacy,
     GalPropTemplate_3D,
+    GalpropFitsMapCube, 
     Hermes,
 )
 from .priors import (
@@ -135,6 +136,7 @@ __all__ = [
     "Continuous_injection_diffusion_ellipse",
     "Continuous_injection_diffusion_legacy",
     "GalPropTemplate_3D",
+    "GalpropFitsMapCube",
     "DMSpectra",
     "DMFitFunction",
     "Cauchy",
