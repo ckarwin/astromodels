@@ -1115,15 +1115,28 @@ class GalpropFitsMapCube(Function3D, metaclass=FunctionMeta):
             self._decmax = 90.0
 
     def _convert_energy_to_fits_axis(self, z):
-        if isinstance(z, u.Quantity):
-            z_val = z.to(self._fits_energy_unit).value
-        else:
-            z_val = (z * self._input_energy_unit).to(self._fits_energy_unit).value
+    """
+    Convert input energies to the numerical values used by the FITS
+    energy axis.
+    """
 
-        if self._energy_axis_is_log10:
-            return np.log10(z_val)
+    if isinstance(z, u.Quantity):
+        # Preserve and use the unit explicitly supplied by the caller
+        z_fits = z.to_value(self._fits_energy_unit)
 
-        return z_val
+    else:
+        # Bare numerical values are assumed to be in input_energy_unit
+        z_fits = (
+            np.asarray(z) * self._input_energy_unit
+        ).to_value(self._fits_energy_unit)
+
+    z_fits = np.atleast_1d(z_fits) 
+
+    if self._energy_axis_is_log10:
+        z_fits = np.log10(z_fits)
+
+    return z_fits
+
 
     def _region_mask(self, lon, lat):
         if self._region is None:
@@ -1154,7 +1167,6 @@ class GalpropFitsMapCube(Function3D, metaclass=FunctionMeta):
 
         x = np.asarray(x)
         y = np.asarray(y)
-        z = np.asarray(z)
 
         if x.shape != y.shape:
             raise ValueError("x and y must have the same shape")
@@ -1188,7 +1200,11 @@ class GalpropFitsMapCube(Function3D, metaclass=FunctionMeta):
         result[~mask, :] = 0.0
         result[~np.isfinite(result)] = 0.0
 
-        return K * result * ((u.keV * u.cm**2 * u.s * u.sr) ** (-1))
+        output_unit = (
+            self._input_energy_unit * u.cm**2 * u.s * u.sr
+        ) ** (-1)
+
+        return K * result * output_unit
 
     def get_boundaries(self):
         return (self._ramin, self._ramax), (self._decmin, self._decmax)
