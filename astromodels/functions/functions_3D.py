@@ -1115,27 +1115,27 @@ class GalpropFitsMapCube(Function3D, metaclass=FunctionMeta):
             self._decmax = 90.0
 
     def _convert_energy_to_fits_axis(self, z):
-    """
-    Convert input energies to the numerical values used by the FITS
-    energy axis.
-    """
+        """
+        Convert input energies to the numerical values used by the FITS
+        energy axis.
+        """
 
-    if isinstance(z, u.Quantity):
-        # Preserve and use the unit explicitly supplied by the caller
-        z_fits = z.to_value(self._fits_energy_unit)
+        if isinstance(z, u.Quantity):
+            # Preserve and use the unit explicitly supplied by the caller
+            z_fits = z.to_value(self._fits_energy_unit)
 
-    else:
-        # Bare numerical values are assumed to be in input_energy_unit
-        z_fits = (
-            np.asarray(z) * self._input_energy_unit
-        ).to_value(self._fits_energy_unit)
+        else:
+            # Bare numerical values are assumed to be in input_energy_unit
+            z_fits = (
+                np.asarray(z) * self._input_energy_unit
+            ).to_value(self._fits_energy_unit)
 
-    z_fits = np.atleast_1d(z_fits) 
+        z_fits = np.atleast_1d(z_fits) 
 
-    if self._energy_axis_is_log10:
-        z_fits = np.log10(z_fits)
+        if self._energy_axis_is_log10:
+            z_fits = np.log10(z_fits)
 
-    return z_fits
+        return z_fits
 
 
     def _region_mask(self, lon, lat):
