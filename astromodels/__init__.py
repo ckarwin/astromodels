@@ -50,7 +50,9 @@ if os.environ.get("ASTROMODELS_DEBUG", None) is None:
         Function3D,
         FunctionMeta,
         GalPropTemplate_3D,
-        GalpropMap, 
+        GalpropMap,
+        Isotropic_on_sphere,
+        TabulatedSpectrum,
         Gaussian,
         Gaussian_on_sphere,
         Hermes,
@@ -129,3 +131,4 @@ log = setup_logger(__name__)
 
 __version__ = get_versions()["version"]
 del get_versions
+

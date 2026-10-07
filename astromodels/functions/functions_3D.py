@@ -693,8 +693,6 @@ class GalPropTemplate_3D(Function3D, metaclass=FunctionMeta):
 
     """
 
-    #__metaclass__ = FunctionMeta
-
     def _set_units(self, x_unit, y_unit, z_unit, w_unit):
 
         self.K.unit = (u.MeV * u.cm**2 * u.s * u.sr) ** (-1)
@@ -721,7 +719,7 @@ class GalPropTemplate_3D(Function3D, metaclass=FunctionMeta):
         if fitsfile is None:
             raise RuntimeError("Need to specify a fits file with a template map.")
 
-        self._fitsfile = fitsfile
+        self._fitsfile = str(fitsfile)
         p1, p2, t1, t2 = self.define_region(phi1, phi2, theta1, theta2, galactic)
         self.ramin = p1
         self.ramax = p2
@@ -841,9 +839,6 @@ class GalPropTemplate_3D(Function3D, metaclass=FunctionMeta):
 
         # (1000 is to change from MeV to KeV)
         A = np.multiply(K, self._interpmap / 1000.0)
-        print("#############")
-        print("TEST")
-        print(A)
         return A
 
     def define_region(self, a, b, c, d, galactic=False):
@@ -1064,7 +1059,7 @@ class GalpropMap(Function3D, metaclass=FunctionMeta):
         This is the format used by the Fermi-LAT MapCubeFunction.
         """
 
-        self._fitsfile = fitsfile
+        self._fitsfile = str(fitsfile)
         self._file_loaded = False
 
         self._map_type = "wcs"
@@ -1315,7 +1310,7 @@ class GalpropMap(Function3D, metaclass=FunctionMeta):
                 "GALPROP version must be 54 or 57."
             )
 
-        self._fitsfile = fitsfile
+        self._fitsfile = str(fitsfile)
         self._file_loaded = False
 
         self._map_type = "healpix"
@@ -2394,3 +2389,4 @@ class Hermes(Function3D, metaclass=FunctionMeta):
         if isinstance(z, u.Quantity):
             z = z.value
         return np.multiply(self.K.value, np.ones_like(z))
+
