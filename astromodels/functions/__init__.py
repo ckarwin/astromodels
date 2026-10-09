@@ -1,3 +1,5 @@
+from .diffuse import Isotropic_on_sphere, TabulatedSpectrum
+
 from .functions_1D import (
     Band,
     Band_Calderone,
@@ -75,6 +77,7 @@ from .functions_3D import (
     Continuous_injection_diffusion_ellipse,
     Continuous_injection_diffusion_legacy,
     GalPropTemplate_3D,
+    GalpropMap,
     Hermes,
 )
 from .priors import (
@@ -135,6 +138,9 @@ __all__ = [
     "Continuous_injection_diffusion_ellipse",
     "Continuous_injection_diffusion_legacy",
     "GalPropTemplate_3D",
+    "GalpropMap",
+    "Isotropic_on_sphere",
+    "TabulatedSpectrum",
     "DMSpectra",
     "DMFitFunction",
     "Cauchy",
@@ -183,3 +189,4 @@ if has_naima:
 if has_ebltable:
 
     __all__.extend(["EBLattenuation"])
+
